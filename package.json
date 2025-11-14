@@ -1,0 +1,17 @@
+{
+  "name": "ecom-synthetic-demo",
+  "version": "0.1.0",
+  "description": "Synthetic e-commerce data demo (products & orders) with SQLite ingestion",
+  "main": "scripts/generate-data.js",
+  "scripts": {
+    "generate-data": "node scripts/generate-data.js",
+    "generate-csv": "node scripts/generate-csv.js",
+    "ingest-db": "node scripts/ingest-db.js"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^8.0.0",
+    "sqlite3": "^5.0.11"
+  },
+  "author": "",
+  "license": "MIT"
+}

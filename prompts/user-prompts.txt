@@ -1,0 +1,45 @@
+Prompt 1:
+Create a new Node.js project for an e-com synthetic data demo. Add a README, .gitignore, package.json, and folders data/, scripts/, and sql/. Include an npm script generate-data to run a data generation script and ingest-db to run the SQLite ingestion script. Show one-line instructions in README for how to run everything and also the text file to store the prompts i have entered.
+
+---
+
+Prompt 2:
+Good , change the sql structure and provide as mentioned below Generate 5 synthetic CSV datasets for an e-commerce system.
+Follow these exact schemas:
+
+products.csv
+product_id, name, category, price, cost, stock, created_at
+
+customers.csv
+customer_id, first_name, last_name, email, join_date, country
+
+orders.csv
+order_id, customer_id, order_date, total_amount, status
+
+order_items.csv
+order_item_id, order_id, product_id, quantity, unit_price
+
+reviews.csv
+review_id, product_id, customer_id, rating, comment, review_date
+
+Row Requirements
+products - 100 rows
+customers - 300 rows
+orders -500 rows
+order_items -1000 rows
+reviews - 50 rows
+
+---
+
+Prompt 3:
+Write a complete, production-oriented Python script named ingest_csvs.py that:
+1. Reads CSV files from a /data folder (files: products.csv, customers.csv, orders.csv, order_items.csv, reviews.csv).
+2. Creates/connects to an SQLite database named ecommerce.db in the script's working directory.
+3. Enables foreign key enforcement with: PRAGMA foreign_keys = ON.
+4. Defines explicit CREATE TABLE statements (use sqlite3) for the five tables with sensible column types and primary keys.
+5. Uses pandas to read each CSV (pd.read_csv). Ensure parsing dates where appropriate.
+6. Before bulk inserting, perform lightweight validation (verify required columns, coerce numeric columns, report errors).
+7. Load data in a transaction with rollback on failure.
+8. After loading, create indexes if not exists.
+9. Perform a small referential integrity check and print summary.
+10. Commit, close connection, and print "Ingestion complete." with counts.

@@ -1,0 +1,8 @@
+node_modules/
+/.env
+*.db
+*.sqlite
+data/*.json
+data/*.csv
+.DS_Store
+npm-debug.log
